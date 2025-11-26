@@ -1,0 +1,7 @@
+file(READ "@CMAKE_BINARY_DIR@/install_manifest.txt" files)
+string(REGEX REPLACE "\n" ";" files "${files}")
+foreach(f ${files})
+    if(EXISTS "${f}")
+        file(REMOVE "${f}")
+    endif()
+endforeach()

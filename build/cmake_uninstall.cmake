@@ -1,0 +1,7 @@
+file(READ "/home/wfsh/app_project_code/sensor-gateway/build/install_manifest.txt" files)
+string(REGEX REPLACE "\n" ";" files "${files}")
+foreach(f ${files})
+    if(EXISTS "${f}")
+        file(REMOVE "${f}")
+    endif()
+endforeach()
